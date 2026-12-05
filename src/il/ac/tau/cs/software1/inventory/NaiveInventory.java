@@ -1,40 +1,47 @@
 package il.ac.tau.cs.software1.inventory;
 
+import java.util.Arrays;
+
 /*
  * A simple array-based Inventory (Question 6).
  */
 public class NaiveInventory implements Inventory {
 
-	private static final int INITIAL_CAPACITY = 100;
+    private static final int INITIAL_CAPACITY = 100;
 
-	// TODO: add the fields:
-	//       - an array of Collectibles (it may be larger than the number of items actually stored)
-	//       - an int that counts how many items are actually stored
+    private Collectible[] arr;
+    private int count;
 
-	public NaiveInventory() {
-		// TODO: implement
-	}
+    public NaiveInventory() {
+        arr = new Collectible[INITIAL_CAPACITY];
+        count = 0;
+    }
 
-	@Override
-	public void collect(Collectible collectible) {
-		// TODO: implement
-	}
+    @Override
+    public void collect(Collectible collectible) {
+        if (count == arr.length) {
+            arr = Arrays.copyOf(arr, 2 * arr.length);
+        }
+        arr[count] = collectible;
+        count++;
+    }
 
-	@Override
-	public float getTotalWeight() {
-		// TODO: implement
-		return 0.f;
-	}
+    @Override
+    public float getTotalWeight() {
+        float totalWeight = 0.f;
+        for (int i = 0; i < count; i++) {
+            totalWeight += arr[i].getWeight();
+        }
+        return totalWeight;
+    }
 
-	@Override
-	public int getCurrentCount() {
-		// TODO: implement
-		return 0;
-	}
+    @Override
+    public int getCurrentCount() {
+        return count;
+    }
 
-	// Returns the array of Collectibles that is stored in the field of this class
-	public Collectible[] getCollArr() {
-		// TODO: implement
-		return null;
-	}
+    // Returns the array of Collectibles that is stored in the field of this class
+    public Collectible[] getCollArr() {
+        return arr;
+    }
 }
